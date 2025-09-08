@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Products{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0">Products</h3>
+  <div class="d-flex gap-2">
+    <a href="{% url 'products:add' %}" class="btn btn-success btn-sm"><i class="bi bi-plus-circle me-1"></i> Add Product</a>
+    <a href="{% url 'products:add_category' %}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-tags me-1"></i> Add Category</a>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table table-sm align-middle">
+        <thead>
+          <tr>
+            <th>SKU</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th class="text-end">Purchase</th>
+            <th class="text-end">Sale</th>
+            <th class="text-end">In Stock</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in products %}
+          <tr>
+            <td>{{ p.sku|default:"—" }}</td>
+            <td class="fw-semibold">{{ p.name }}</td>
+            <td>{{ p.category.name|default:"—" }}</td>
+            <td class="text-end">{{ p.purchase_price|default:"—" }}</td>
+            <td class="text-end">{{ p.sale_price|default:"—" }}</td>
+            <td class="text-end">
+              {{ p.current_stock|default:p.quantity|default:"—" }}
+            </td>
+            <td class="text-end">
+              {% url 'products:stock_in' p.id as stock_in_url %}
+              {% url 'products:stock_out' p.id as stock_out_url %}
+              <a href="{% url 'products:update' p.id %}" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+              <a href="{{ stock_in_url|default:'#' }}" class="btn btn-sm btn-outline-success {% if not stock_in_url %}disabled{% endif %}">
+                <i class="bi bi-box-arrow-in-down"></i>
+              </a>
+              <a href="{{ stock_out_url|default:'#' }}" class="btn btn-sm btn-outline-danger {% if not stock_out_url %}disabled{% endif %}">
+                <i class="bi bi-box-arrow-up"></i>
+              </a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="7" class="text-center text-muted">No products yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

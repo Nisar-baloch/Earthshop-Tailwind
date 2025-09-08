@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Add Product{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-lg-8 col-xl-7">
+    <div class="card shadow-sm">
+      <div class="card-header bg-success text-white">
+        <strong><i class="bi bi-plus-circle me-1"></i> Add Product</strong>
+      </div>
+      <div class="card-body">
+        <form method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+
+          {% if form.non_field_errors %}
+            <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+          {% endif %}
+
+          {% for field in form %}
+            <div class="mb-3">
+              <label class="form-label">{{ field.label }}{% if field.field.required %} <span class="text-danger">*</span>{% endif %}</label>
+              {{ field }}
+              {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+              {% for error in field.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+            </div>
+          {% endfor %}
+
+          <div class="d-flex gap-2">
+            <button class="btn btn-success" type="submit"><i class="bi bi-save me-1"></i> Save</button>
+            <a class="btn btn-outline-secondary" href="{% url 'products:list' %}">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Side info -->
+  <div class="col-lg-4 col-xl-5">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h6 class="text-muted">Tips</h6>
+        <ul class="small mb-0">
+          <li>Use a unique SKU/Code for quick search.</li>
+          <li>Set a reorder level to get alerts in reports.</li>
+          <li>You can add stock later from “Stock In”.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

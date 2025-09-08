@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Stock Out Detail{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-header bg-light">
+    <strong><i class="bi bi-file-earmark-text me-1"></i> Stock Out Detail</strong>
+  </div>
+  <div class="card-body">
+    <dl class="row">
+      <dt class="col-sm-3">Product</dt><dd class="col-sm-9">{{ stockout.product }}</dd>
+      <dt class="col-sm-3">Quantity</dt><dd class="col-sm-9">{{ stockout.quantity }}</dd>
+      <dt class="col-sm-3">Unit Price</dt><dd class="col-sm-9">{{ stockout.unit_price|default:"—" }}</dd>
+      <dt class="col-sm-3">Total</dt><dd class="col-sm-9">{{ stockout.total_price|default:"—" }}</dd>
+      <dt class="col-sm-3">Date</dt><dd class="col-sm-9">{{ stockout.date|date:"Y-m-d H:i" }}</dd>
+      <dt class="col-sm-3">Reference</dt><dd class="col-sm-9">{{ stockout.reference|default:"—" }}</dd>
+      <dt class="col-sm-3">Note</dt><dd class="col-sm-9">{{ stockout.note|default:"—" }}</dd>
+    </dl>
+    <a href="{% url 'products:list' %}" class="btn btn-outline-secondary">Back</a>
+  </div>
+</div>
+{% endblock %}
