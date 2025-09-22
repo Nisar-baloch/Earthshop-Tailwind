@@ -22,7 +22,7 @@ from .views import home_redirect  # <-- Add this import
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('products/', include('products.urls')),
+      
 
 
     path('products/', include('products.urls', namespace='products')),

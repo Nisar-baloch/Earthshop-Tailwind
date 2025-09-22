@@ -9,14 +9,14 @@ def add_category(request):
         form = CategoryForm(request.POST)
         if form.is_valid():
             form.save()
-            return redirect('products:category_list')
+            return redirect('products:product_list')
     else:
         form = CategoryForm()
-    return render(request, 'product/add_category.html', {'form': form})
+    return render(request, 'products/add_category.html', {'form': form})
 
-def category_list(request):
-    categories = Category.objects.all()
-    return render(request, 'product/category_list.html', {'categories': categories})
+# def category_list(request):
+#     categories = Category.objects.all()
+#     return render(request, 'products/category_list.html', {'categories': categories})
 
 # PRODUCT
 def add_product(request):
@@ -27,11 +27,11 @@ def add_product(request):
             return redirect('products:product_list')
     else:
         form = ProductForm()
-    return render(request, 'product/add_product.html', {'form': form})
+    return render(request, 'products/add_product.html', {'form': form})
 
 def product_list(request):
     products = Product.objects.all()
-    return render(request, 'product/product_list.html', {'products': products})
+    return render(request, 'products/product_list.html', {'products': products})
 
 def update_product(request, pk):
     product = get_object_or_404(Product, pk=pk)
@@ -42,11 +42,11 @@ def update_product(request, pk):
             return redirect('products:product_list')
     else:
         form = ProductForm(instance=product)
-    return render(request, 'product/update_product.html', {'form': form})
+    return render(request, 'products/update_product.html', {'form': form})
 
 def delete_product(request, pk):
     product = get_object_or_404(Product, pk=pk)
     if request.method == "POST":
         product.delete()
         return redirect('products:product_list')
-    return render(request, 'product/delete_product.html', {'product': product})
+    return render(request, 'products/delete_product.html', {'product': product})
