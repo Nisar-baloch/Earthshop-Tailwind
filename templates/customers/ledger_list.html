@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Ledger Statement{% endblock %}
+{% block page_title %}Ledger Statement{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto space-y-6">
+
+  <div class="flex items-center justify-between">
+    <!-- Left: Buttons -->
+    <div class="flex items-center gap-3">
+      <a href="{% url 'ledger:add' customer.id %}" class="btn btn-success btn-sm">Add Ledger</a>
+      <a href="{% url 'ledger:pay' customer.id %}" class="btn btn-error btn-sm">Pay Ledger</a>
+    </div>
+
+    <!-- Right: breadcrumb / small helpers -->
+    <div class="text-sm text-slate-400">
+      <a href="{% url 'home' %}" class="hover:underline">Home</a> &nbsp;›&nbsp;
+      <a href="{% url 'customers:list' %}" class="hover:underline">Customer List</a> &nbsp;›&nbsp;
+      Ledger
+    </div>
+  </div>
+
+  <!-- Title -->
+  <div class="text-center">
+    <h1 class="text-2xl font-bold">{{ customer.name }}</h1>
+    <div class="text-slate-400">Ledger Statement</div>
+  </div>
+
+  <!-- Date filter row (hidden/ignored per your request, kept space) -->
+  <div class="flex items-center justify-between">
+    <div></div>
+    <div></div>
+  </div>
+
+  <!-- Card with table -->
+  <div class="card bg-base-100 shadow">
+    <div class="card-body p-0">
+      <div class="overflow-x-auto">
+        <table class="table w-full">
+          <thead>
+            <tr class="bg-slate-50 dark:bg-slate-800">
+              <th class="text-left">Date</th>
+              <th class="text-left">Detail</th>
+              <th class="text-right">Debit / Ledger Amount</th>
+              <th class="text-right">Credit / Payment Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in ledgers %}
+            <tr class="hover:bg-base-200">
+              <td class="whitespace-nowrap">{{ row.date|date:"M. j, Y" }}</td>
+              <td>{{ row.detail }}</td>
+              <td class="text-right">{{ row.debit_amount|default:0|intcomma }}</td>
+              <td class="text-right">{{ row.credit_amount|default:0|intcomma }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="4" class="text-center py-8 text-base-content/60">No ledger entries yet.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+
+          {% if ledgers %}
+          <tfoot>
+            <tr class="border-t">
+              <td></td>
+              <td class="font-medium text-right">Totals</td>
+              <td class="text-right font-semibold">{{ total_debit|intcomma }}</td>
+              <td class="text-right font-semibold">{{ total_credit|intcomma }}</td>
+            </tr>
+          </tfoot>
+          {% endif %}
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

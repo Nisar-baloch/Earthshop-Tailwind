@@ -16,13 +16,20 @@
           <!-- If view provides a Django form, render its fields (recommended to set widget classes in forms.py) -->
           <div>
             <label class="label"><span class="label-text">Name</span></label>
-            {{ form.name }}
+            <input type="text" name="{{ form.name.html_name }}" 
+                           value="{{ form.name.value|default:'' }}" 
+                           class="input input-md input-bordered" 
+                           placeholder="Enter category name" required />
+           
             {% for err in form.name.errors %}<p class="text-error text-sm">{{ err }}</p>{% endfor %}
           </div>
 
           <div>
             <label class="label"><span class="label-text">Description</span></label>
-            {{ form.description }}
+            <input type="text" name="{{ form.description.html_name }}" 
+                         class="textarea" placeholder="Bio"></textarea> 
+                           
+            
             {% for err in form.description.errors %}<p class="text-error text-sm">{{ err }}</p>{% endfor %}
           </div>
 

@@ -4,6 +4,9 @@ from . import views
 app_name = 'customers'
 
 urlpatterns = [
-    path('', views.index, name='list'),
+   
+     path('', views.customer_list, name='list'),
     path('add/', views.add_customer, name='add'),
+    path('<int:pk>/ledger/', views.customer_ledger, name='ledger'),
+    path("<int:pk>/update/", views.customer_update, name="update"), 
 ]
